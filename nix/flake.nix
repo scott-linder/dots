@@ -25,6 +25,10 @@
       url = "github:slinder1/praddle";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    v = {
+      url = "github:scott-linder/v";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -36,6 +40,7 @@
       home-manager,
       cm,
       praddle,
+      v,
       ...
     }:
     let
@@ -94,6 +99,11 @@
               xxd
               (python pkgs)
               uv
+              v.packages.${system}.default
+              # FIXME: these are a hack so native vim plugins and grammars
+              # can be built; requires rebuilding them when updating nixpkgs
+              gnumake
+              gcc
             ];
           };
         core-src =
