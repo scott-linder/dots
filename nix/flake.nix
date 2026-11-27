@@ -29,6 +29,10 @@
       url = "github:scott-linder/v";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    telescope-find-pickers-nvim = {
+      url = "github:chenkeyv/telescope-find-pickers.nvim";
+      flake = false;
+    };
   };
 
   outputs =
@@ -100,11 +104,39 @@
               (python pkgs)
               uv
               v.packages.${system}.default
-              # FIXME: these are a hack so native vim plugins and grammars
-              # can be built; requires rebuilding them when updating nixpkgs
-              gnumake
-              gcc
             ];
+            programs.neovim = {
+              enable = true;
+              package = pkgs.neovim-unwrapped;
+              sideloadInitLua = true;
+              withPython3 = false;
+              withRuby = false;
+              plugins = with pkgs.vimPlugins; [
+                telescope-find-pickers-nvim
+                clangd_extensions-nvim
+                conform-nvim
+                diffs-nvim
+                lazydev-nvim
+                leap-nvim
+                lualine-nvim
+                nvim-lspconfig
+                nvim-treesitter
+                nvim-treesitter-context
+                nvim-web-devicons
+                plenary-nvim
+                sonokai
+                telescope-fzf-native-nvim
+                telescope-nvim
+                telescope-undo-nvim
+                vim-abolish
+                vim-bbye
+                vim-better-whitespace
+                vim-fugitive
+                vim-gitgutter
+                vim-sleuth
+                yanky-nvim
+              ];
+            };
           };
         core-src =
           { pkgs, system, ... }:
@@ -127,7 +159,7 @@
             ];
           };
         nvimd =
-          { pkgs, ... }:
+          { pkgs, config, ... }:
           {
             systemd.user.services.nvimd = {
               Unit.Description = "nvim daemon";
@@ -135,7 +167,7 @@
               Service = {
                 RuntimeDirectory = "nvimd";
                 ExecStartPre = "/bin/rm -f \${RUNTIME_DIRECTORY}/sock";
-                ExecStart = "/bin/bash -l -c '. %h/.bashrc && exec ${pkgs.neovim}/bin/nvim --listen \${RUNTIME_DIRECTORY}/sock --headless -c \"let &titlestring = hostname() | set title\"'";
+                ExecStart = "/bin/bash -l -c '. %h/.bashrc && exec ${config.programs.neovim.finalPackage}/bin/nvim --listen \${RUNTIME_DIRECTORY}/sock --headless -c \"let &titlestring = hostname() | set title\"'";
                 Restart = "always";
               };
             };
@@ -201,7 +233,17 @@
                     # A shorter shorthand for the nixpkgs flake
                     np.flake = inputs.nixpkgs;
                   };
-                  nixpkgs.overlays = [ neovim-nightly-overlay.overlays.default ];
+                  nixpkgs.overlays = [
+                    neovim-nightly-overlay.overlays.default
+                    (final: prev: {
+                      vimPlugins = prev.vimPlugins // {
+                        telescope-find-pickers-nvim = final.vimUtils.buildVimPlugin {
+                          name = "telescope-find-pickers-nvim";
+                          src = inputs.telescope-find-pickers-nvim;
+                        };
+                      };
+                    })
+                  ];
                 }
                 ./home.nix
               ];

@@ -332,6 +332,7 @@
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs",
         "praddle": "praddle",
+        "telescope-find-pickers-nvim": "telescope-find-pickers-nvim",
         "v": "v"
       }
     },
@@ -362,6 +363,22 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "telescope-find-pickers-nvim": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1650697344,
+        "narHash": "sha256-KKzAeH9jnhJkcdm7UKxfaMtLhrd/JpSfTGFY481qlQs=",
+        "owner": "chenkeyv",
+        "repo": "telescope-find-pickers.nvim",
+        "rev": "50127f1bc919abbfe98c971940b5ba3488dcde3a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "chenkeyv",
+        "repo": "telescope-find-pickers.nvim",
         "type": "github"
       }
     },
