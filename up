@@ -46,7 +46,7 @@ darwin() (
 
 home() (
   nix_qol ||bail
-  nix --experimental-features 'flakes nix-command' run 'nixpkgs#home-manager' -- switch --impure --flake "$ROOT/nix#$USER" --show-trace ||bail
+  nix --experimental-features 'flakes nix-command' run 'nixpkgs#home-manager' -- switch --impure --flake "$ROOT/nix#default" --show-trace ||bail
 )
 
 etc() (
