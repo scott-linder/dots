@@ -42,9 +42,6 @@
       easy-hosts,
       neovim-nightly-overlay,
       home-manager,
-      cm,
-      praddle,
-      v,
       ...
     }:
     let
@@ -103,7 +100,7 @@
               xxd
               (python pkgs)
               uv
-              v.packages.${system}.default
+              v
             ];
             programs.neovim = {
               enable = true;
@@ -142,8 +139,8 @@
           { pkgs, system, ... }:
           {
             home.packages = with pkgs; [
-              cm.packages.${system}.default
-              praddle.packages.${system}.default
+              cm
+              praddle
             ];
           };
         lsp =
@@ -236,6 +233,9 @@
                   nixpkgs.overlays = [
                     neovim-nightly-overlay.overlays.default
                     (final: prev: {
+                      cm = inputs.cm.packages.${system}.default;
+                      praddle = inputs.praddle.packages.${system}.default;
+                      v = inputs.v.packages.${system}.default;
                       vimPlugins = prev.vimPlugins // {
                         telescope-find-pickers-nvim = final.vimUtils.buildVimPlugin {
                           name = "telescope-find-pickers-nvim";
@@ -275,7 +275,7 @@
                   name = "bwrapped-build-tools";
                   paths = [
                     (bwrapBuildTool "llvmdev-bwrap" "")
-                    (bwrapBuildTool "cm" "${cm.packages.${system}.default}/bin/cm")
+                    (bwrapBuildTool "cm" "${pkgs.cm}/bin/cm")
                     (bwrapBuildTool "cmake" "${pkgs.cmake}/bin/cmake")
                     (bwrapBuildTool "ninja" "${pkgs.ninja}/bin/ninja")
                   ];
