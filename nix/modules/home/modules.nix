@@ -19,12 +19,12 @@
         hyperfine
         neovim
         ov
+        pythonWithVEnv
         ripgrep
         starship
         tree-sitter
-        xxd
-        pythonWithVEnv
         v
+        xxd
       ];
       programs.neovim = {
         enable = true;
@@ -33,7 +33,6 @@
         withPython3 = false;
         withRuby = false;
         plugins = with pkgs.vimPlugins; [
-          telescope-find-pickers-nvim
           clangd_extensions-nvim
           conform-nvim
           diffs-nvim
@@ -46,6 +45,7 @@
           nvim-web-devicons
           plenary-nvim
           sonokai
+          telescope-find-pickers-nvim
           telescope-fzf-native-nvim
           telescope-nvim
           telescope-undo-nvim
