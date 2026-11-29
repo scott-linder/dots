@@ -1,9 +1,5 @@
-#!/usr/bin/env -S uv run --script
-# /// script
-# requires-python = ">=3.12"
-# dependencies = ['pynvim', 'psutil', 'setuptools']
-# ///
-
+#!/usr/bin/env nix-shell
+#! nix-shell -i python3 -p python3Packages.pynvim
 
 from os import execvp, environ
 from os.path import abspath
