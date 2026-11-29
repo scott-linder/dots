@@ -5,7 +5,7 @@ readonly ROOT
 
 bail() {
   [ $# -gt 0 ] && printf "$@" >&2
-  exit 1;
+  exit 1
 }
 usage() {
   printf 'Usage: %s command...\nAvailable Commands:\n' "$0" >&2
@@ -14,10 +14,8 @@ usage() {
 }
 [ $# -gt 0 ] || usage
 
-# Typically initial setup, or system upgrade, but requires apt-based system
-# and so is not included in "all".
 apt() (
-  sudo apt-get install -y curl ||bail
+  sudo apt-get install -y curl git ||bail
 )
 
 lix() (
@@ -41,12 +39,14 @@ nix_qol() {
 darwin() (
   nix_qol ||bail
   [ -e /etc/nix-darwin ] || sudo ln -s "$ROOT/nix" /etc/nix-darwin ||bail
-  sudo nix --experimental-features 'flakes nix-command' run 'nix-darwin/nix-darwin-25.11#darwin-rebuild' -- switch --impure ||bail
+  sudo nix --experimental-features 'flakes nix-command' run \
+    'nix-darwin/nix-darwin-25.11#darwin-rebuild' -- switch --impure ||bail
 )
 
 home() (
   nix_qol ||bail
-  nix --experimental-features 'flakes nix-command' run 'nixpkgs#home-manager' -- switch --impure --flake "$ROOT/nix#default" --show-trace ||bail
+  nix --experimental-features 'flakes nix-command' run \
+    'nixpkgs#home-manager' -- switch --impure --flake "$ROOT/nix#default" --show-trace ||bail
 )
 
 etc() (
@@ -77,8 +77,9 @@ bin() (
 )
 
 bash_preexec() (
-  curl -sSL https://github.com/rcaloras/bash-preexec/archive/refs/tags/0.6.0.tar.gz \
-    | tar -C ~ -xzf - --strip-components=1 bash-preexec-0.6.0/bash-preexec.sh || bail
+  PREEXEC_VERSION=0.6.0
+  curl -sSL https://github.com/rcaloras/bash-preexec/archive/refs/tags/$PREEXEC_VERSION.tar.gz \
+    | tar -C ~ -xzf - --strip-components=1 bash-preexec-$PREEXEC_VERSION/bash-preexec.sh || bail
   mv ~/bash-preexec.sh ~/.bash-preexec.sh ||bail
 )
 
