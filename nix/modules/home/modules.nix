@@ -24,7 +24,6 @@
         tree-sitter
         xxd
         pythonWithVEnv
-        uvFHS
         v
       ];
       programs.neovim = {
